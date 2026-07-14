@@ -1,4 +1,8 @@
 Version 2.3.2 (3/16/2026)
+  - Add --html-collapsible option: like -H, but directories are emitted as
+    nested <details>/<summary> elements (closed by default) with Expand all /
+    Collapse all buttons, so the tree can be expanded/collapsed in the browser.
+    (Charalampos Michopoulos)
   - Whitelist characters instead of blacklisting (had an incomplete blacklist
     somehow,) in url_encode() (M. Richardson)
   - Wrong path was being used to allocate a path string. (Masaki Hasegawa)

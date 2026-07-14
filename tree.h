@@ -95,7 +95,7 @@ struct Flags {
   bool noindent, force_color, nocolor, xdev, noreport, nolinks;
   bool ignorecase, matchdirs, fromfile, metafirst, gitignore, showinfo;
   bool reverse, fflinks, htmloffset, acl, selinux, condense_singletons;
-  bool colorize, ansilines, linktargetcolor, remove_space;
+  bool colorize, ansilines, linktargetcolor, remove_space, htmlcollapse;
   int flimit, compress_indent;
 };
 
@@ -230,6 +230,16 @@ void html_newline(struct _info *file, int level, int postdir, int needcomma);
 void html_close(struct _info *file, int level, int needcomma);
 void html_report(struct totals tot);
 void html_encode(FILE *fd, char *s);
+
+/* htmlcollapse.c */
+void htmlcol_intro(void);
+void htmlcol_outtro(void);
+int htmlcol_printinfo(char *dirname, struct _info *file, int level);
+int htmlcol_printfile(char *dirname, char *filename, struct _info *file, int descend);
+int htmlcol_error(char *error);
+void htmlcol_newline(struct _info *file, int level, int postdir, int needcomma);
+void htmlcol_close(struct _info *file, int level, int needcomma);
+void htmlcol_report(struct totals tot);
 
 /* info.c */
 struct infofile *new_infofile(const char *path, bool checkparents);

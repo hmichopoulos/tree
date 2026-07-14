@@ -274,7 +274,7 @@ int main(int argc, char **argv)
 	  break;
 	case 'X':
 	  flag.X = true;
-	  flag.H = flag.J = false;
+	  flag.H = flag.J = flag.htmlcollapse = false;
 	  lc = (struct listingcalls){
 	    xml_intro, xml_outtro, xml_printinfo, xml_printfile, xml_error, xml_newline,
 	    xml_close, xml_report
@@ -282,7 +282,7 @@ int main(int argc, char **argv)
 	  break;
 	case 'J':
 	  flag.J = true;
-	  flag.X = flag.H = false;
+	  flag.X = flag.H = flag.htmlcollapse = false;
 	  lc = (struct listingcalls){
 	    json_intro, json_outtro, json_printinfo, json_printfile, json_error, json_newline,
 	    json_close, json_report
@@ -290,7 +290,7 @@ int main(int argc, char **argv)
 	  break;
 	case 'H':
 	  flag.H = true;
-	  flag.X = flag.J = false;
+	  flag.X = flag.J = flag.htmlcollapse = false;
 	  lc = (struct listingcalls){
 	    html_intro, html_outtro, html_printinfo, html_printfile, html_error, html_newline,
 	    html_close, html_report
@@ -501,6 +501,21 @@ int main(int argc, char **argv)
 	      Houtro = scopy(arg);
 	      break;
 	    }
+	    if ((arg = long_arg(argv, i, &j, &n, "--html-collapsible")) != NULL) {
+	      flag.htmlcollapse = true;
+	      flag.H = flag.X = flag.J = false;
+	      lc = (struct listingcalls){
+		htmlcol_intro, htmlcol_outtro, htmlcol_printinfo, htmlcol_printfile, htmlcol_error,
+		htmlcol_newline, htmlcol_close, htmlcol_report
+	      };
+	      host = arg;
+	      if (host[0] == '-') {
+		flag.htmloffset = true;
+		host++;
+	      }
+	      sp = "&nbsp;";
+	      break;
+	    }
 	    if (!strcmp("--fflinks",argv[i])) {
 	      j = strlen(argv[i])-1;
 	      flag.fflinks = (opt_toggle? !flag.fflinks : true);
@@ -668,7 +683,8 @@ void usage(int n)
 	"usage: \btree\r [\b-acdfghilnpqrstuvxACDFJQNSUX\r] [\b-L\r \flevel\r [\b-R\r]] [\b-H\r [-]\fbaseHREF\r]\n"
 	"\t[\b-T\r \ftitle\r] [\b-o\r \ffilename\r] [\b-P\r \fpattern\r] [\b-I\r \fpattern\r] [\b--gitignore\r]\n"
 	"\t[\b--gitfile\r[\b=\r]\ffile\r] [\b--matchdirs\r] [\b--metafirst\r] [\b--ignore-case\r]\n"
-	"\t[\b--nolinks\r] [\b--hintro\r[\b=\r]\ffile\r] [\b--houtro\r[\b=\r]\ffile\r] [\b--inodes\r] [\b--device\r]\n"
+	"\t[\b--nolinks\r] [\b--html-collapsible\r[\b=\r][-]\fbaseHREF\r] [\b--hintro\r[\b=\r]\ffile\r] [\b--houtro\r[\b=\r]\ffile\r]\n"
+	"\t[\b--inodes\r] [\b--device\r]\n"
 	"\t[\b--sort\r[\b=\r]\fname\r] [\b--dirsfirst\r] [\b--filesfirst\r] [\b--filelimit\r[\b=\r]\f#\r] [\b--si\r]\n"
 	"\t[\b--du\r] [\b--prune\r] [\b--charset\r[\b=\r]\fX\r] [\b--timefmt\r[\b=\r]\fformat\r] [\b--fromfile\r]\n"
 	"\t[\b--fromtabfile\r] [\b--fflinks\r] [\b--info\r] [\b--infofile\r[\b=\r]\ffile\r] [\b--noreport\r]\n"
@@ -749,6 +765,8 @@ void usage(int n)
 	"  \b-X\r            Prints out an XML representation of the tree.\n"
 	"  \b-J\r            Prints out an JSON representation of the tree.\n"
 	"  \b-H\r \fbaseHREF\r   Prints out HTML format with \fbaseHREF\r as top directory.\n"
+	"  \b--html-collapsible\r \fX\r\n"
+	"  \b\r              Like \b-H\r, but dirs are collapsible \bdetails\r/\bsummary\r elements.\n"
 	"  \b-T\r \fstring\r     Replace the default HTML title and H1 header with \fstring\r.\n"
 	"  \b--nolinks\r     Turn off hyperlinks in HTML output.\n"
 	"  \b--hintro\r \fX\r    Use file \fX\r as the HTML intro.\n"

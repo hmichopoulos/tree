@@ -35,6 +35,7 @@ tree \- list contents of directories in a tree-like format.
 [\fB--metafirst\fP]
 [\fB--ignore-case\fP]
 [\fB--nolinks\fP]
+[\fB--html-collapsible\fP[\fB=\fP][-]\fIbaseHREF\fP]
 [\fB--hintro\fP[\fB=\fP]\fIfile\fP]
 [\fB--houtro\fP[\fB=\fP]\fIfile\fP]
 [\fB--inodes\fP]
@@ -398,6 +399,17 @@ first directory name from the href URL. Hint: don't use ANSI lines with this
 option, and don't give more than one directory in the directory list. If you
 wish to use colors via CSS style-sheet, use the -C option in addition to this
 option to force color output.
+.PP
+.TP
+.B --html-collapsible\fR[\fB=\fR][-]\fIbaseHREF\fP
+Like \fB-H\fP, but emits an HTML page in which each directory is a nested
+\fB<details>\fP/\fB<summary>\fP element, closed by default, so that the tree can be
+expanded and collapsed in the browser.  Files are rendered as plain leaf
+entries.  The page includes \fBExpand all\fP and \fBCollapse all\fP buttons driven
+by a small inline script; no external assets or JavaScript frameworks are
+used.  Name escaping and the optional hyperlinks (see \fB--nolinks\fP) behave the
+same as with \fB-H\fP, and \fIbaseHREF\fP is interpreted identically.  This option
+is mutually exclusive with \fB-H\fP, \fB-J\fP and \fB-X\fP.
 .PP
 .TP
 .B --hintro\fR[\fB=\fR]\fIfile\fP

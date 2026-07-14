@@ -78,7 +78,7 @@ void emit_tree(char **dirname, bool needfulltree)
 	if (j > 1 && dirname[i][j-1] == '/') dirname[i][--j] = 0;
       } while (j > 1 && dirname[i][j-1] == '/');
     }
-    if (flag.H) htmldirlen = strlen(dirname[i]);
+    if (flag.H || flag.htmlcollapse) htmldirlen = strlen(dirname[i]);
 
     if ((n = lstat(dirname[i],&st)) >= 0) {
       saveino(st.st_ino, st.st_dev);
